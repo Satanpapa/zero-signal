@@ -1,21 +1,36 @@
 # ZERO SIGNAL
 
-An interactive fictional mystery archive built with Next.js, TypeScript, Tailwind CSS and Supabase.
+An interactive fictional mystery archive built with Next.js 16, TypeScript and Supabase.
+
+## Current features
+
+- Atmospheric responsive landing page with animated signal visualization.
+- Interactive radio tuner (73.4 MHz) and local command terminal.
+- Public archive, classified story fragment and in-browser puzzle.
+- Voluntary email magic-link registration with a codename and explicit consent.
+- Supabase Auth callback and profile creation trigger.
+- Server-checked admin area with member registry and archive-entry creation.
+- PostgreSQL Row Level Security policies for profiles, admin membership and archive content.
+- GitHub Actions checks for type safety, lint and production build.
 
 ## Local development
 
-1. Install Node.js 20.9+.
-2. Copy `.env.example` to `.env.local` and fill in Supabase project values.
-3. Run `npm install`.
-4. Run `npm run dev` and open http://localhost:3000.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-The public experience works without Supabase. Membership and the admin console require a Supabase project and the SQL in `supabase/schema.sql`.
+Open http://localhost:3000. The public experience works without Supabase; membership and admin functions require the Supabase setup in docs/DEPLOYMENT.md.
 
-## Security
+## Important security notes
 
-- Admin access is enforced server-side with Supabase Auth and `admin_users`.
-- Row Level Security protects profile and archive data.
 - Never expose a Supabase secret/service-role key in browser code.
-- Puzzle codes are fictional game mechanics, not security credentials.
+- Admin access is checked on the server and independently protected by RLS.
+- The terminal is a fictional command interface; it cannot execute system commands.
+- Puzzle codes unlock story content only; they are not security credentials.
+- Complete the privacy notice and configure email delivery before public registration.
 
-See `docs/DEPLOYMENT.md` for setup and deployment.
+## Deployment
+
+See docs/DEPLOYMENT.md for Supabase and Vercel instructions.
