@@ -40,13 +40,15 @@ The admin login is at /admin/login. A valid Supabase account is not sufficient b
 
 1. Import https://github.com/Satanpapa/zero-signal in Vercel.
 2. Framework preset: Next.js; leave build command and output directory at their defaults.
-3. Add these Environment Variables to Production and Preview:
-   - NEXT_PUBLIC_SUPABASE_URL
-   - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-   - NEXT_PUBLIC_SITE_URL = the deployed HTTPS URL, for example https://your-project.vercel.app
+3. Add these Environment Variables to **Production, Preview and Development** as appropriate:
+   - `NEXT_PUBLIC_SUPABASE_URL`: Supabase Project URL.
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: Supabase publishable key (safe for browser use; never use a secret/service-role key here).
+   - `NEXT_PUBLIC_SITE_URL`: canonical HTTPS URL for the environment. Set the Production value to the production domain; for Preview, use the intended preview URL or a stable preview domain if auth email links must work there.
 4. Deploy.
-5. In Supabase Authentication → URL Configuration, set Site URL to the deployed URL and add https://your-project.vercel.app/auth/callback.
+5. In Supabase Authentication → URL Configuration, set Site URL to the production URL and add the production callback URL `https://YOUR_DOMAIN/auth/callback`. Add Preview callback URLs only if Preview authentication is required.
 6. Send a test registration and confirm the email flow before sharing the site.
+
+Do not paste environment variable values into GitHub, commit them, or send them in chat. Configure them in Vercel → Project → Settings → Environment Variables. After changing variables, create a new deployment so the build/runtime receives them.
 
 Vercel Hobby is intended for personal, non-commercial use. Review current plan terms before monetizing or running a commercial service.
 
@@ -94,4 +96,3 @@ vercel deploy
 ```
 
 Inspect the linked owner and project before deploying. The first `vercel deploy` creates a Preview deployment. Deploy to production with `vercel deploy --prod` only after the Preview has been checked and the project/environment settings are correct. Do not paste personal access tokens into chat or commit them to this repository.
-
