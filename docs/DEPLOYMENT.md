@@ -67,3 +67,31 @@ npm run build
 - The Privacy page is a template. Before public registration, add the real owner contact, retention period, deletion process and required legal disclosures for your audience.
 - Configure custom SMTP and abuse protections before a public launch.
 - Review the legal/privacy requirements applicable to the countries where you invite users.
+
+## Troubleshooting: Vercel cannot find the GitHub repository
+
+If Vercel says `The repository "zero-signal" couldn't be found`, do not recreate or rename the GitHub repository. Confirm all of the following:
+
+1. The GitHub account connected to the Vercel team is the account that owns `Satanpapa/zero-signal`.
+2. Open https://github.com/settings/installations, find the Vercel GitHub App, and choose Configure.
+3. Under Repository access, either allow all repositories or select `Satanpapa/zero-signal` explicitly. Save the change.
+4. In Vercel, open Account Settings → Integrations / Git and reconnect GitHub if the installation is attached to a different GitHub user.
+5. Return to https://vercel.com/new, refresh the repository list, and import `Satanpapa/zero-signal`.
+6. Select the intended Vercel team. Set Production Branch to `main`.
+
+The repository is public, but Vercel's Git integration still needs an authorized GitHub App installation to list and deploy it.
+
+## CLI setup (optional)
+
+The Vercel CLI can be used from a local checkout when the developer has authenticated their own account:
+
+```bash
+npm install --global vercel@latest
+vercel login
+vercel link
+vercel project inspect --non-interactive
+vercel deploy
+```
+
+Inspect the linked owner and project before deploying. The first `vercel deploy` creates a Preview deployment. Deploy to production with `vercel deploy --prod` only after the Preview has been checked and the project/environment settings are correct. Do not paste personal access tokens into chat or commit them to this repository.
+
